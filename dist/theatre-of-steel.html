@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="tr"><head><meta charset="utf-8">
 <title>Theatre of Steel</title>
-<meta name="claude:search" content="Theatre of Steel is a playable grand strategy war game set in Europe from 1936, in the spirit of Hearts of Iron. Pick a nation, run national focuses, research, factories, trade and diplomacy, design divisions, draw front lines and fight on a painted province map in real time with pause. Works by touch on phones and by mouse on a computer; progress saves in the browser.">
+<meta name="claude:search" content="Theatre of Steel is a playable grand strategy war game set in Europe from 1936, in the spirit of Hearts of Iron. Pick a nation, run national focuses, research, factories, trade and diplomacy, design divisions, draw front lines and fight on a painted province map in real time with pause. Works by touch and mouse; saves in the browser. In Turkish (default) and English.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1b1e18">
 
@@ -261,6 +261,1040 @@ const START=Date.UTC(1936,0,1),DAY=864e5;
 const dayOf=s=>Math.round((Date.parse(s+'T00:00:00Z')-START)/DAY);
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dateStr=d=>{const t=new Date(START+d*DAY);return t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()};
+</script><script>'use strict';
+/* Languages. The game and its saves are written in English; text is translated just before it is shown:
+   tr(text) for one piece of text, trHTML(html) for everything between the tags.
+
+   To add or change a translation, edit the lines below: English|Türkçe
+     #        a number, percentage or date, kept in order (#2 picks the second one)
+     {0}      a name or phrase, itself translated; {0:e} adds a Turkish case ending:
+              e -> ’ya/’ye   i -> ’yı/’yi   in -> ’nın/’nin   de -> ’da/’de   den -> ’dan/’den
+   Lower-case versions of single words are found automatically. */
+let LANG='tr';
+const LANGS={tr:'Türkçe',en:'English'};
+const TR_TEXT=`
+Steel|Çelik
+Aluminium|Alüminyum
+Rubber|Kauçuk
+Oil|Petrol
+Tungsten|Tungsten
+Chromium|Krom
+Plains|Ova
+Forest|Orman
+Hills|Tepelik
+Mountains|Dağlık
+Urban|Şehir
+Desert|Çöl
+Marsh|Bataklık
+Democratic|Demokratik
+Fascist|Faşist
+Communist|Komünist
+Non-aligned|Bağlantısız
+German Reich|Almanya
+German|Alman
+United Kingdom|Birleşik Krallık
+British|İngiliz
+France|Fransa
+French|Fransız
+Italy|İtalya
+Italian|İtalyan
+Soviet Union|Sovyetler Birliği
+Soviet|Sovyet
+United States|Birleşik Devletler
+American|Amerikan
+Poland|Polonya
+Polish|Leh
+Czechoslovakia|Çekoslovakya
+Czechoslovak|Çekoslovak
+Austria|Avusturya
+Austrian|Avusturya
+Hungary|Macaristan
+Hungarian|Macar
+Romania|Romanya
+Romanian|Rumen
+Yugoslavia|Yugoslavya
+Yugoslav|Yugoslav
+Bulgaria|Bulgaristan
+Bulgarian|Bulgar
+Greece|Yunanistan
+Greek|Yunan
+Albania|Arnavutluk
+Albanian|Arnavut
+Turkey|Türkiye
+Turkish|Türk
+Spanish Republic|İspanya Cumhuriyeti
+Republican|Cumhuriyetçi
+Nationalist Spain|Milliyetçi İspanya
+Nationalist|Milliyetçi
+Portugal|Portekiz
+Portuguese|Portekiz
+Belgium|Belçika
+Belgian|Belçika
+Netherlands|Hollanda
+Dutch|Hollanda
+Luxembourg|Lüksemburg
+Luxembourgish|Lüksemburg
+Switzerland|İsviçre
+Swiss|İsviçre
+Denmark|Danimarka
+Danish|Danimarka
+Norway|Norveç
+Norwegian|Norveç
+Sweden|İsveç
+Swedish|İsveç
+Finland|Finlandiya
+Finnish|Fin
+Estonia|Estonya
+Estonian|Eston
+Latvia|Letonya
+Latvian|Leton
+Lithuania|Litvanya
+Lithuanian|Litvan
+Ireland|İrlanda
+Irish|İrlanda
+Iraq|Irak
+Iraqi|Irak
+Iran|İran
+Iranian|İran
+Saudi Arabia|Suudi Arabistan
+Saudi|Suudi
+Prince Paul|Prens Pavle
+Federal Council|Federal Konsey
+Joseph Stalin|Josef Stalin
+Reza Shah|Rıza Şah
+Ibn Saud|İbn Suud
+Ghazi I|I. Gazi
+The Axis|Mihver
+The Allies|Müttefikler
+The Comintern|Komintern
+General #|General #
+Infantry equipment|Piyade teçhizatı
+Bolt-action rifle|Sürgülü tüfek
+Infantry kit #|Piyade teçhizatı #
+Rifles|Tüfek
+Support equipment|Destek teçhizatı
+Support|Destek
+Artillery|Topçu
+Field gun #|Sahra topu #
+Anti-tank gun|Tanksavar topu
+AT gun #|Tanksavar topu #
+Anti-tank|Tanksavar
+Anti-air gun|Uçaksavar topu
+AA gun #|Uçaksavar topu #
+Anti-air|Uçaksavar
+Trucks|Kamyon
+Light tank|Hafif tank
+Light tank #|Hafif tank #
+Light tanks|Hafif tank
+Medium tank|Orta tank
+Medium tank #|Orta tank #
+Medium tanks|Orta tank
+Heavy tank|Ağır tank
+Heavy tank #|Ağır tank #
+Heavy tanks|Ağır tank
+Fighter|Avcı uçağı
+Fighter #|Avcı uçağı #
+Fighters|Avcı uçağı
+Close air support|Yakın destek uçağı
+CAS #|Yakın destek uçağı #
+CAS|Yakın destek
+Bomber|Bombardıman uçağı
+Bomber #|Bombardıman uçağı #
+Bombers|Bombardıman uçağı
+Convoy|Konvoy
+Convoys|Konvoy
+Destroyer|Muhrip
+Destroyer #|Muhrip #
+Destroyers|Muhrip
+Cruiser|Kruvazör
+Cruiser #|Kruvazör #
+Cruisers|Kruvazör
+Battleship|Muharebe gemisi
+Battleship #|Muharebe gemisi #
+Battleships|Muharebe gemisi
+Submarine|Denizaltı
+Submarine #|Denizaltı #
+Submarines|Denizaltı
+Infantry|Piyade
+Cavalry|Süvari
+Motorised|Motorize piyade
+Mountaineers|Dağ piyadesi
+Marines|Deniz piyadesi
+Engineers|İstihkâm
+Recon|Keşif
+Support artillery|Destek topçusu
+Support anti-tank|Destek tanksavarı
+Field hospital|Sahra hastanesi
+Logistics|Lojistik
+Signals|Muhabere
+Infantry Division|Piyade Tümeni
+Cavalry Division|Süvari Tümeni
+Light Armoured Division|Hafif Zırhlı Tümen
+Armoured Division|Zırhlı Tümen
+Mountain Division|Dağ Tümeni
+Marine Division|Deniz Piyade Tümeni
+New Division|Yeni Tümen
+Army|Ordu
+Reserve|Yedek
+Battle Fleet|Muharebe Filosu
+Escort Force|Refakat Filosu
+Submarine Arm|Denizaltı Filosu
+Armour|Zırh
+Industry|Sanayi
+Air|Hava
+Naval|Deniz
+Land doctrine|Kara doktrini
+Motorised infantry|Motorize piyade
+Night vision|Gece görüşü
+Mountain infantry|Dağ piyadesi
+Landing craft|Çıkarma araçları
+Support companies|Destek bölükleri
+Field services|Sahra hizmetleri
+Assault engineers|Hücum istihkâmı
+Basic machine tools|Temel takım tezgâhları
+Improved machine tools|Geliştirilmiş takım tezgâhları
+Advanced machine tools|İleri takım tezgâhları
+Assembly line production|Seri üretim hattı
+Industrial expansion I|Sanayi genişlemesi I
+Industrial expansion II|Sanayi genişlemesi II
+Industrial expansion III|Sanayi genişlemesi III
+Industrial expansion IV|Sanayi genişlemesi IV
+Industrial expansion V|Sanayi genişlemesi V
+Construction I|İnşaat I
+Construction II|İnşaat II
+Construction III|İnşaat III
+Construction IV|İnşaat IV
+Electronic engineering|Elektronik mühendisliği
+Computing machines|Hesap makineleri
+Radar|Radar
+Improved computing|Gelişmiş hesaplama
+Fuel refining|Yakıt rafinasyonu
+Synthetic rubber|Sentetik kauçuk
+Improved synthetics|Geliştirilmiş sentetikler
+Excavation I|Madencilik I
+Excavation II|Madencilik II
+Excavation III|Madencilik III
+Formation flying|Kol uçuşu
+Ground support doctrine|Yer desteği doktrini
+Air superiority doctrine|Hava üstünlüğü doktrini
+Massed bomber streams|Toplu bombardıman akınları
+Fleet in being|Caydırıcı filo
+Convoy escort|Konvoy refakati
+Wolfpack tactics|Kurt sürüsü taktiği
+Combined operations|Müşterek harekât
+Mobile Warfare {0}|Hareketli Harp {0}
+Superior Firepower {0}|Üstün Ateş Gücü {0}
+Grand Battleplan {0}|Büyük Muharebe Planı {0}
+Mass Assault {0}|Kitle Taarruzu {0}
+Conscription law|Askerlik yasası
+Volunteer only|Yalnızca gönüllüler
+Limited conscription|Sınırlı askerlik
+Extensive conscription|Geniş çaplı askerlik
+Service by requirement|Zorunlu hizmet
+Scraping the barrel|Son çare seferberliği
+Economy law|Ekonomi yasası
+Civilian economy|Sivil ekonomi
+Early mobilisation|Erken seferberlik
+Partial mobilisation|Kısmi seferberlik
+War economy|Savaş ekonomisi
+Total mobilisation|Topyekûn seferberlik
+Trade law|Ticaret yasası
+Free trade|Serbest ticaret
+Export focus|İhracat ağırlıklı
+Limited exports|Sınırlı ihracat
+Closed economy|Kapalı ekonomi
+Silent workhorse|Sessiz emektar
+Popular figurehead|Sevilen lider
+War propagandist|Savaş propagandacısı
+Captain of industry|Sanayi önderi
+War industrialist|Savaş sanayicisi
+Financial expert|Maliye uzmanı
+Research director|Araştırma müdürü
+Chief of army|Kara kuvvetleri komutanı
+Offensive expert|Taarruz uzmanı
+Recovery expert|Toparlanma uzmanı
+Chief of air force|Hava kuvvetleri komutanı
+Chief of navy|Deniz kuvvetleri komutanı
+Logistics wizard|Lojistik dehası
+Mobilisation expert|Seferberlik uzmanı
+Recruitable population #|Askere alınabilir nüfus #
+Factory output #|Fabrika üretimi #
+Construction speed #|İnşaat hızı #
+Military factory construction #|Askerî fabrika inşaatı #
+Consumer goods #|Tüketim malları #
+Resources to market #|Pazara ayrılan kaynak #
+Research speed #|Araştırma hızı #
+Political power gain #|Siyasi güç kazancı #
+Stability #|İstikrar #
+War support #|Savaş desteği #
+Production efficiency cap #|Üretim verimliliği sınırı #
+Building slots #|Bina yeri #
+Resource extraction #|Kaynak çıkarımı #
+Refinery output #|Rafineri üretimi #
+Fuel gain #|Yakıt kazancı #
+Max organisation #|Azami organizasyon #
+Organisation recovery #|Organizasyon toparlanması #
+Infantry attack #|Piyade taarruzu #
+Infantry defence #|Piyade savunması #
+Artillery attack #|Topçu taarruzu #
+Armour attack #|Zırhlı taarruzu #
+Armour speed #|Zırhlı hızı #
+Max planning #|Azami planlama #
+Max entrenchment #|Azami siper #
+Supply use #|İkmal tüketimi #
+Air superiority #|Hava üstünlüğü #
+Ground support #|Yer desteği #
+Strategic bombing #|Stratejik bombardıman #
+Naval strength #|Deniz gücü #
+Convoy protection #|Konvoy koruması #
+Convoy raiding #|Konvoy avı #
+Amphibious assault #|Çıkarma harekâtı #
+Training time #|Eğitim süresi #
+Division attack #|Tümen taarruzu #
+Division defence #|Tümen savunması #
+Civilian factory|Sivil fabrika
+Military factory|Askerî fabrika
+Naval dockyard|Tersane
+Infrastructure|Altyapı
+Land fort|Kara tahkimatı
+Synthetic refinery|Sentetik rafineri
+# civilian factories|# sivil fabrika
+# military factories|# askerî fabrika
+# dockyards|# tersane
+# infrastructure|# altyapı
+# research slot|# araştırma yuvası
+# political power|# siyasi güç
+# army experience|# ordu tecrübesi
+# manpower|# insan gücü
+#× faster {0} research|{0} araştırması # kat hızlı
+Better {0}|Daha iyi {0}
+Unlocks {0}|Açılanlar: {0}
+synthetic refineries|sentetik rafineri
+War with {0}|{0} ile savaş
+Guarantee {0}|{0} için garanti
+Non-aggression pact with {0}|{0} ile saldırmazlık paktı
+Annex Austria|Avusturya’yı ilhak et
+Demand land from {0}|{0:den} toprak talep et
+Annex what is left of Czechoslovakia|Çekoslovakya’dan geriye kalanı ilhak et
+Invite {0} to our faction|{0:i} ittifakımıza davet et
+Join the faction of {0}|{0:in} ittifakına katıl
+# forts facing {0}|{0} sınırında # tahkimat
+# refineries|# rafineri
+New factories in the Urals and Volga|Urallar ve Volga’da yeni fabrikalar
+# oil in {0}|{0:de} # petrol
+Army Effort|Ordu Atılımı
+Equipment Effort|Teçhizat Atılımı
+Motorisation Effort|Motorizasyon Atılımı
+Doctrine Effort|Doktrin Atılımı
+Staff Colleges|Harp Akademileri
+Industrial Effort|Sanayi Atılımı
+Construction Effort|İnşaat Atılımı
+Construction Effort II|İnşaat Atılımı II
+Construction Effort III|İnşaat Atılımı III
+Production Effort|Üretim Atılımı
+Production Effort II|Üretim Atılımı II
+Production Effort III|Üretim Atılımı III
+Infrastructure Effort|Altyapı Atılımı
+Extra Research Slot|Ek Araştırma Yuvası
+Political Effort|Siyasi Atılım
+Neutral Course|Tarafsızlık Yolu
+National Mobilisation|Millî Seferberlik
+Deterrence|Caydırıcılık
+Militarism|Militarizm
+Technology Sharing|Teknoloji Paylaşımı
+Aviation Effort|Havacılık Atılımı
+Fighter Command|Avcı Komutanlığı
+Naval Effort|Denizcilik Atılımı
+Coastal Fleet|Kıyı Filosu
+Rhineland|Ren Bölgesi
+Four Year Plan|Dört Yıllık Plan
+Reich Autobahnen|Reich Otoyolları
+Heavy Industry Expansion|Ağır Sanayi Hamlesi
+Synthetic Fuel Programme|Sentetik Yakıt Programı
+Kaiser Wilhelm Institutes|Kaiser Wilhelm Enstitüleri
+Total Rearmament|Topyekûn Silahlanma
+Army Innovations|Ordu Yenilikleri
+Panzer Development|Panzer Geliştirme
+Air Rearmament|Hava Silahlanması
+Naval Rearmament|Deniz Silahlanması
+U-boat Effort|U-bot Atılımı
+Anschluss|Anschluss
+Demand the Sudetenland|Südet Bölgesini Talep Et
+Fate of Czechoslovakia|Çekoslovakya’nın Kaderi
+Pact with the Soviet Union|Sovyetler Birliği ile Pakt
+Reclaim Memel|Memel’i Geri Al
+Danzig or War|Ya Danzig Ya Savaş
+Operation Weserübung|Weserübung Harekâtı
+Around the Maginot|Maginot’nun Çevresinden
+Tripartite Alliance|Üçlü Pakt
+Balkan Campaign|Balkan Seferi
+Operation Barbarossa|Barbarossa Harekâtı
+Total War|Topyekûn Savaş
+Collectivised Industry|Kolektif Sanayi
+Third Five-Year Plan|Üçüncü Beş Yıllık Plan
+Industry beyond the Urals|Uralların Ötesinde Sanayi
+Stakhanovite Movement|Stahanov Hareketi
+Academy of Sciences|Bilimler Akademisi
+Heavy Industry First|Önce Ağır Sanayi
+Tankograd|Tankograd
+The Great Purge|Büyük Temizlik
+Rehabilitate the Officers|Subayların İtibarını İade Et
+Lessons of War|Savaşın Dersleri
+Defence of the Motherland|Anavatan Savunması
+Red Air Fleet|Kızıl Hava Filosu
+Mechanised Corps|Mekanize Kolordu
+Deep Battle Armour|Derin Muharebe Zırhlıları
+Claims on the Baltic|Baltık Talepleri
+The Finnish Border|Finlandiya Sınırı
+Return of Bessarabia|Besarabya’nın Dönüşü
+Limited Rearmament|Sınırlı Silahlanma
+Shadow Factories|Gölge Fabrikalar
+Industrial Mobilisation|Sanayi Seferberliği
+Tizard Committee|Tizard Komitesi
+Chain Home|Chain Home Radarları
+Royal Air Force Expansion|Kraliyet Hava Kuvvetlerini Büyüt
+Bomber Command|Bombardıman Komutanlığı
+Home Fleet|Anavatan Filosu
+Western Approaches Command|Batı Yaklaşımları Komutanlığı
+Combined Operations HQ|Müşterek Harekât Karargâhı
+Policy of Appeasement|Yatıştırma Politikası
+Guarantee Poland|Polonya’ya Garanti
+King and Country|Kral ve Vatan
+Empire at War|Savaşta İmparatorluk
+Lend-Lease|Ödünç Verme ve Kiralama
+Popular Front Reforms|Halk Cephesi Reformları
+Defensive Focus|Savunma Ağırlığı
+Extend the Maginot Line|Maginot Hattını Uzat
+Revive the Economy|Ekonomiyi Canlandır
+Laws of Rearmament|Silahlanma Yasaları
+CNRS|CNRS
+Aviation Nationalisation|Havacılığı Millîleştir
+Modernise the Army|Orduyu Modernleştir
+Division Cuirassée|Zırhlı Tümenler
+Colonial Divisions|Sömürge Tümenleri
+Defend the Republic|Cumhuriyeti Savun
+Maquis Networks|Maki Ağları
+Autarky|Otarşi
+Institute for Reconstruction|Yeniden İnşa Enstitüsü
+Marconi Institute|Marconi Enstitüsü
+Northern War Industry|Kuzey Savaş Sanayisi
+Libyan Oil Survey|Libya Petrol Araması
+Reform the Regio Esercito|Kraliyet Ordusu Reformu
+Alpini Tradition|Alpini Geleneği
+Mare Nostrum|Mare Nostrum
+Regia Aeronautica|Kraliyet Hava Kuvvetleri
+Annex Albania|Arnavutluk’u İlhak Et
+Pact of Steel|Çelik Pakt
+Enter the War|Savaşa Gir
+Strike at Greece|Yunanistan’a Saldır
+New Deal|Yeni Düzen
+Works Administration|Bayındırlık İdaresi
+Arsenal of Democracy|Demokrasinin Cephaneliği
+Victory Programme|Zafer Programı
+Office of Scientific Research|Bilimsel Araştırma Dairesi
+Two-Ocean Navy|İki Okyanus Donanması
+Higgins Boats|Higgins Çıkarma Botları
+Army Air Forces|Ordu Hava Kuvvetleri
+Selective Service Act|Askerlik Hizmeti Yasası
+Armored Force|Zırhlı Kuvvetler
+Join the Allies|Müttefiklere Katıl
+Central Industrial Region|Merkez Sanayi Bölgesi
+Prepare for the Next War|Bir Sonraki Savaşa Hazırlan
+Köln|Köln
+München|Münih
+Nürnberg|Nürnberg
+Wien|Viyana
+Praha|Prag
+Warszawa|Varşova
+Kraków|Krakov
+Wilno|Vilnius
+Lwów|Lviv
+Paris|Paris
+Strasbourg|Strazburg
+Bordeaux|Bordeaux
+Marseille|Marsilya
+Nice|Nis
+Alger|Cezayir
+Tunis|Tunus
+Fès|Fas
+Casablanca|Kazablanka
+Marrakech|Marakeş
+Beyrouth|Beyrut
+Damas|Şam
+Alep|Halep
+Deir ez-Zor|Deyrizor
+Bruxelles|Brüksel
+Antwerpen|Anvers
+Zürich|Zürih
+Genève|Cenevre
+København|Kopenhag
+Reykjavík|Reykjavik
+London|Londra
+Gibraltar|Cebelitarık
+Cyprus|Kıbrıs
+Alexandria|İskenderiye
+Cairo|Kahire
+Suez|Süveyş
+Minya|Minye
+Sinai|Sina
+Siwa|Siva
+Jerusalem|Kudüs
+Haifa|Hayfa
+Kuwait|Kuveyt
+Roma|Roma
+Milano|Milano
+Torino|Torino
+Genova|Cenova
+Firenze|Floransa
+Venezia|Venedik
+Napoli|Napoli
+Rodi|Rodos
+Tripoli|Trablus
+Bengasi|Bingazi
+Derna|Derne
+Tirana|Tiran
+Vlorë|Avlonya
+Beograd|Belgrad
+Sarajevo|Saraybosna
+Skopje|Üsküp
+Niš|Niş
+Budapest|Budapeşte
+București|Bükreş
+Constanța|Köstence
+Iași|Yaş
+Chișinău|Kişinev
+Cetatea Albă|Akkerman
+Cernăuți|Çernivtsi
+Galați|Kalas
+Sofia|Sofya
+Plovdiv|Filibe
+Pleven|Plevne
+Athína|Atina
+Thessaloníki|Selanik
+Lárisa|Yenişehir
+Ioánnina|Yanya
+Kalámai|Kalamata
+Kavála|Kavala
+Kríti|Girit
+Barcelona|Barselona
+Valencia|Valensiya
+Sevilla|Sevilla
+Lisboa|Lizbon
+Turku|Turku
+Moskva|Moskova
+Leningrad|Leningrad
+Rzhev|Rjev
+Vyazma|Vyazma
+Voronezh|Voronej
+Mogilev|Mogilev
+Zhitomir|Jitomir
+Vinnitsa|Vinnitsa
+Chernigov|Çernigov
+Cherkassy|Çerkası
+Kharkov|Harkov
+Zaporozhye|Zaporojye
+Simferopol|Akmescit
+Sevastopol|Sivastopol
+Don Bend|Don Dirseği
+Sochi|Soçi
+Astrakhan|Astrahan
+Grozny|Grozni
+Makhachkala|Mahaçkale
+Tbilisi|Tiflis
+Batumi|Batum
+Yerevan|Erivan
+Kirovabad|Gence
+Baku|Bakü
+Ryazan|Ryazan
+Gorky|Gorki
+Cherepovets|Çerepovets
+Tikhvin|Tihvin
+Arkhangelsk|Arhangelsk
+Syktyvkar|Sıktıvkar
+Pechora|Peçora
+Kuibyshev|Kuybışev
+Bryansk|Bryansk
+Krivoy Rog|Krivoy Rog
+Aktyubinsk|Aktöbe
+Baghdad|Bağdat
+Mosul|Musul
+Kirkuk|Kerkük
+Rutbah|Rutba
+Basra|Basra
+Tehran|Tahran
+Tabriz|Tebriz
+Kermanshah|Kirmanşah
+Ahvaz|Ahvaz
+Isfahan|İsfahan
+Rasht|Reşt
+Shiraz|Şiraz
+Mashhad|Meşhed
+Yazd|Yezd
+Riyadh|Riyad
+Tabuk|Tebük
+Sakaka|Sekake
+Balkans|Balkanlar
+North America|Kuzey Amerika
+North Atlantic|Kuzey Atlantik
+Mid-Atlantic|Orta Atlantik
+Western Approaches|Batı Yaklaşımları
+Bay of Biscay|Biskay Körfezi
+Gulf of Cádiz|Cádiz Körfezi
+Irish Sea|İrlanda Denizi
+English Channel|Manş Denizi
+North Sea|Kuzey Denizi
+Norwegian Sea|Norveç Denizi
+Iceland Gap|İzlanda Geçidi
+Skagerrak|Skagerrak
+Barents Sea|Barents Denizi
+White Sea|Beyaz Deniz
+Western Baltic|Batı Baltık
+Central Baltic|Orta Baltık
+Gulf of Finland|Finlandiya Körfezi
+Gulf of Bothnia|Botni Körfezi
+Alboran Sea|Alboran Denizi
+Western Mediterranean|Batı Akdeniz
+Tyrrhenian Sea|Tiren Denizi
+Adriatic Sea|Adriyatik Denizi
+Ionian Sea|İyon Denizi
+Gulf of Sidra|Sirte Körfezi
+Aegean Sea|Ege Denizi
+Eastern Mediterranean|Doğu Akdeniz
+Black Sea|Karadeniz
+Sea of Azov|Azak Denizi
+Sea of Marmara|Marmara Denizi
+Caspian Sea|Hazar Denizi
+Red Sea|Kızıldeniz
+Persian Gulf|Basra Körfezi
+US East Coast|ABD Doğu Kıyısı
+Eastern United States (not to scale)|Doğu ABD (ölçeksiz)
+Politics|Siyaset
+Research|Araştırma
+Foreign|Dış işler
+Trade|Ticaret
+Build|İnşaat
+Factories|Fabrika
+Navy|Donanma
+Menu|Menü
+Government|Hükûmet
+National focus|Ulusal odak
+Political power|Siyasi güç
+Political power (#/day)|Siyasi güç (günde #)
+Stability|İstikrar
+War support|Savaş desteği
+Manpower|İnsan gücü
+Civilian, military factories and dockyards|Sivil fabrika, askerî fabrika ve tersane
+Fuel|Yakıt
+World tension|Dünya gerilimi
+Civilian, military factories and dockyards {0}|Sivil fabrika, askerî fabrika ve tersane {0}
+World tension #|Dünya gerilimi #
+Fuel #|Yakıt #
+Manpower #|İnsan gücü #
+Political power #|Siyasi güç #
+Play|Başlat
+Pause|Duraklat
+Speed #|Hız #
+Close|Kapat
+Cancel|İptal
+Deselect|Seçimi kaldır
+less|azalt
+more|artır
+puppet of {0}|{0} kuklası
+Current focus|Şu anki odak
+# days left|# gün kaldı
+# days|# gün
+# days (ahead of time)|# gün (zamanından önce)
+Choose a national focus|Ulusal odak seç
+(in force)|(yürürlükte)
+{0} (in force)|{0} (yürürlükte)
+# power|# güç
+not allowed yet|henüz uygun değil
+Advisers (# of #)|Danışmanlar (#/#)
+Tap to dismiss|Görevden almak için dokun
+focus bonus|odak bonusu
+Empty research slot|Boş araştırma yuvası
+Pick a technology below|Aşağıdan bir teknoloji seç
+Researched|Araştırıldı
+In progress|Sürüyor
+No direct effect|Doğrudan etkisi yok
+Justifying war on {0}: # days left|{0:e} karşı savaş gerekçesi hazırlanıyor: # gün kaldı
+Tap a country to deal with it|İlgilenmek için bir ülkeye dokun
+All countries|Tüm ülkeler
+At war with us|Bizimle savaşta
+Ally|Müttefik
+Non-aggression pact|Saldırmazlık paktı
+Guaranteed by us|Garantimiz altında
+Neutral|Tarafsız
+# divisions|# tümen
+# division|# tümen
+Diplomacy|Diplomasi
+One civilian factory buys # units a day|Bir sivil fabrika günde # birim satın alır
+# in use for imports|İthalatta # fabrika
+# gained from exports|ihracattan # kazanıldı
+Convoy safety #|Konvoy güvenliği #
+# kept of # produced|üretilen #2 birimin # kadarı bizde
+# needed|# gerekli
+Cover shortages for me|Eksikleri benim için kapat
+Factories building|İnşaattaki fabrika
+Consumer goods|Tüketim malları
+Idle|Boşta
+# work|# iş
+Tap a green province on the map to queue one {0}|Sıraya {0} eklemek için haritada yeşil bir eyalete dokun
+Pick the best spot|En iyi yeri seç
+Queue (#)|Sıra (#)
+Top|Öne al
+Nothing queued. Your civilian factories are idle|Sırada bir şey yok. Sivil fabrikaların boş duruyor
+Construction|İnşaat
+Free military factories|Boş askerî fabrika
+Free dockyards|Boş tersane
+Efficiency cap|Verimlilik sınırı
+# a month|ayda #
+# a day|günde #
+# efficient|# verim
+short of {0}|eksik: {0}
+No production lines yet|Henüz üretim hattı yok
+Balance lines for me|Hatları benim için dengele
+Add a line|Hat ekle
+Stockpile|Stok
+# missing|# eksik
+Production|Üretim
+Divisions|Tümen
+Manpower left|Kalan insan gücü
+Army experience|Ordu tecrübesi
+Division templates|Tümen şablonları
+width #|genişlik #
+# men|# asker
+Design|Tasarla
+Train|Eğit
+New template|Yeni şablon
+In training (#, # at a time)|Eğitimde (#, aynı anda #)
+waiting|bekliyor
+waiting for equipment|teçhizat bekliyor
+waiting for men|asker bekliyor
+# equipped|# donatıldı
+Repeat|Tekrarla
+Repeating|Tekrarlanıyor
+Nobody is in training|Eğitimde kimse yok
+Armies|Ordular
+skill #|beceri #
+{0}, skill #|{0}, beceri #
+Select|Seç
+Select divisions without an army|Ordusuz tümenleri seç
+Let staff manage the air force|Hava kuvvetlerini kurmaylar yönetsin
+Let staff manage the navy|Donanmayı kurmaylar yönetsin
+On|Açık
+Off|Kapalı
+Wings of up to # aircraft fight over a zone|En fazla # uçaklık filolar bir bölge üzerinde savaşır
+Fighters win the sky, close air support hits enemy divisions in battle, bombers wreck factories|Avcılar gökyüzünü ele geçirir, yakın destek uçakları muharebedeki düşman tümenlerini vurur, bombardıman uçakları fabrikaları yıkar
+Hide zones|Bölgeleri gizle
+Show zones|Bölgeleri göster
+{0} wings idle|Boşta {0} filosu
+# air control|# hava kontrolü
+View|Göster
+Air force|Hava kuvvetleri
+You need at least half the control of a sea zone to land troops there|Bir deniz bölgesine asker çıkarmak için oradaki kontrolün en az yarısı sende olmalı
+Raiders sink convoys and choke enemy imports|Akıncılar konvoyları batırır ve düşmanın ithalatını boğar
+Hide sea zones|Deniz bölgelerini gizle
+Show sea zones|Deniz bölgelerini göster
+Convoy safety|Konvoy güvenliği
+Dockyards|Tersane
+No ships|Gemi yok
+In port|Limanda
+Patrol|Devriye
+Escort|Refakat
+Raid|Akın
+We have no fleet. Dockyards can build one|Filomuz yok. Tersaneler bir tane kurabilir
+Save games|Kayıtlı oyunlar
+Slot #|Kayıt #
+Empty|Boş
+Save|Kaydet
+Load|Yükle
+Copy save as text|Kaydı metin olarak kopyala
+Load from text|Metinden yükle
+Help|Yardım
+How to play|Nasıl oynanır
+You lead one country from January #. Time runs until you pause it|Ocak #’dan itibaren bir ülkeyi yönetiyorsun. Sen duraklatana kadar zaman akar
+Display|Görünüm
+Language|Dil
+Battery saver (lower resolution)|Pil tasarrufu (düşük çözünürlük)
+Pause when something important happens|Önemli bir şey olunca duraklat
+Game|Oyun
+The game saves itself every few seconds while you play|Oyun sen oynarken birkaç saniyede bir kendini kaydeder
+Start over from #|#’dan baştan başla
+Leave to the title screen|Ana ekrana dön
+Done|Tamamlandı
+From #|# sonrası
+Closed off|Artık seçilemez
+Tap a focus to read it. Each one runs for weeks and shapes the country|Okumak için bir odağa dokun. Her biri haftalarca sürer ve ülkeyi şekillendirir
+Excludes {0}|Şunu kapatır: {0}
+Switch to this focus|Bu odağa geç
+Start this focus|Bu odağı başlat
+Civil / military factories|Sivil / askerî fabrika
+Relations|İlişkiler
+At war with {0}|Savaşta olduğu ülkeler: {0}
+# of the way to surrender (gives up at #)|Teslim olmaya yakınlık # (# olunca pes eder)
+Improve relations|İlişkileri geliştir
+Offer non-aggression pact|Saldırmazlık paktı öner
+Guarantee independence|Bağımsızlığını garanti et
+Invite to our faction|İttifakımıza davet et
+Ask to join {0}|{0:e} katılmayı iste
+Declare war|Savaş ilan et
+Justifying war, # days left|Savaş gerekçesi hazırlanıyor, # gün kaldı
+Justify war (democracies need # tension)|Savaşı gerekçelendir (demokrasiler için gerilim # olmalı)
+Justify a war goal|Savaş gerekçesi hazırla
+Leave the faction|İttifaktan ayrıl
+Send # of our stockpile|Stokumuzun # kadarını gönder
+Show on map|Haritada göster
+Division designer|Tümen tasarımcısı
+Back to army|Orduya dön
+Template name|Şablon adı
+Every change costs # army experience (you have #)|Her değişiklik # ordu tecrübesi harcar (sende # var)
+Up to # battalions and # support companies|En fazla # tabur ve # destek bölüğü
+A width of # to # fits most battles|# ile # arası genişlik çoğu muharebeye uyar
+Battalions (#)|Taburlar (#)
+Support companies (# of #)|Destek bölükleri (#/#)
+Research support companies first|Önce destek bölüklerini araştır
+Combat values|Muharebe değerleri
+Soft attack|Yumuşak hedef taarruzu
+Hard attack|Sert hedef taarruzu
+Defence|Savunma
+Breakthrough|Yarma
+Organisation|Organizasyon
+Piercing|Zırh delme
+Combat width|Muharebe genişliği
+Speed|Hız
+# km/h|# km/sa
+Cost|Maliyet
+# production, # men|# üretim, # asker
+Choose a focus|Odak seç
+Research slot free|Araştırma yuvası boş
+# idle factories|# boş fabrika
+# idle factory|# boş fabrika
+Nothing under construction|İnşaat yok
+Divisions cut off|Kuşatılan tümenler var
+# divisions without an army|Ordusuz # tümen
+Tap the objective province|Hedef eyalete dokun
+Tap provinces to hold, then tap here|Tutulacak eyaletlere, sonra buraya dokun
+Tap a province of the country to face|Cephe alınacak ülkenin bir eyaletine dokun
+Drag a box over your divisions|Tümenlerinin üzerine bir kutu çiz
+Map modes|Harita modları
+Zoom in|Yakınlaştır
+Zoom out|Uzaklaştır
+Select an area|Alan seç
+Go to capital|Başkente git
+Political|Siyasi
+Terrain|Arazi
+Supply|İkmal
+Air zones|Hava bölgeleri
+Sea zones|Deniz bölgeleri
+# division in {0}|{0:de} # tümen
+# divisions in {0}|{0:de} # tümen
+Strength|Kuvvet
+{0}, skill # (attack #, defence #)|{0}, beceri # (taarruz #, savunma #)
+Facing {0}|Karşısında: {0}
+Facing {0}, objective {1}|Karşısında: {0}, hedef: {1}
+Planning bonus #|Planlama bonusu #
+Holding a line of # provinces|# eyaletlik bir hattı tutuyor
+No orders. Give this army a front line|Emir yok. Bu orduya bir cephe hattı ver
+Front line|Cephe hattı
+Defend area|Bölgeyi savun
+Objective|Hedef
+Halt attack|Taarruzu durdur
+Attack|Taarruz
+Careful|Temkinli
+Balanced|Dengeli
+Aggressive|Saldırgan
+Clear orders|Emirleri sil
+Train # more|# tümen daha eğit
+Select half|Yarısını seç
+Whole province|Tüm eyalet
+Stop|Dur
+New army|Yeni ordu
+Add to army…|Orduya ekle…
+Tap a province to move or attack|Hareket veya taarruz için bir eyalete dokun
+Right-click a province to move or attack|Hareket veya taarruz için bir eyalete sağ tıkla
+{0}, occupying land of {1}|{0}, işgal altındaki {1} toprağı
+worth # victory points|# zafer puanı
+port|liman
+# civilian|# sivil
+fort level #|tahkimat #
+infrastructure #|altyapı #
+# damaged|# hasarlı
+Battle|Muharebe
+{0} attack with # of # divisions against # of #|{0} taarruzu: #2 tümenden # savaşta, karşıda #4 tümenden #3
+Select our # divisions|# tümenimizi seç
+attacking {0}|{0:e} taarruz
+facing {0}|{0} cephesinde
+holding|savunmada
+no orders|emir yok
+# div|# tümen
+All research slots are busy|Tüm araştırma yuvaları dolu
+{0} declined|{0} reddetti
+Not enough political power, or not possible now|Siyasi güç yetersiz ya da şu an mümkün değil
+Relations improved|İlişkiler gelişti
+Pact signed|Pakt imzalandı
+Guarantee given|Garanti verildi
+{0} joins us|{0} bize katıldı
+We joined the faction|İttifaka katıldık
+Equipment sent|Teçhizat gönderildi
+Justification begins|Gerekçe hazırlığı başladı
+Declare war on {0}?|{0:e} savaş ilan edilsin mi?
+It belongs to {0}, whose members will fight us too|{0} üyesi; diğer üyeler de bizimle savaşır
+Countries that guarantee it may join in|Ona garanti veren ülkeler savaşa katılabilir
+Not yet|Henüz değil
+No room for that anywhere|Bunun için hiçbir yerde yer yok
+Division ordered|Tümen sipariş edildi
+Needs # army experience|# ordu tecrübesi gerekli
+No idle wings of that type|Bu türden boşta filo yok
+Every division is in an army|Her tümenin bir ordusu var
+Two divisions ordered for {0}|{0} için iki tümen sipariş edildi
+Game saved|Oyun kaydedildi
+This browser has no room for the save|Bu tarayıcıda kayıt için yer yok
+That save could not be loaded|Bu kayıt yüklenemedi
+Copy your save|Kaydını kopyala
+Select all of this text and keep it somewhere safe|Bu metnin tamamını seç ve güvenli bir yerde sakla
+Save copied to the clipboard|Kayıt panoya kopyalandı
+Paste a copied save below|Kopyaladığın kaydı aşağıya yapıştır
+That text is not a valid save|Bu metin geçerli bir kayıt değil
+That game could not be opened|Oyun açılamadı
+The automatic save is damaged or missing. Games you saved yourself are not affected|Otomatik kayıt bozuk ya da yok. Kendi kaydettiğin oyunlar etkilenmedi
+Start over from {0} #?|Ocak 1936’dan baştan başlansın mı?
+You keep playing {0}. The automatic save of the current game is replaced. Games in the three save slots are kept|{0} ile oynamaya devam edersin. Şu anki oyunun otomatik kaydının yerine yenisi geçer. Üç kayıt yuvasındaki oyunlar silinmez
+You keep the same country. The automatic save of the current game is replaced. Games in the three save slots are kept|Aynı ülkeyle oynarsın. Şu anki oyunun otomatik kaydının yerine yenisi geçer. Üç kayıt yuvasındaki oyunlar silinmez
+Start over|Baştan başla
+Go back|Geri dön
+Got it|Anladım
+Welcome back|Tekrar hoş geldin
+The game closed while you were playing {0}, #. It was saved automatically|Oyun sen {0} ile oynarken kapandı (#). Otomatik olarak kaydedildi
+Continue where I left off|Kaldığım yerden devam et
+Start over with the same country|Aynı ülkeyle baştan başla
+Go to the title screen|Ana ekrana git
+Cannot build that in {0}|{0:de} bu inşa edilemez
+We share no border with {0}|{0} ile sınırımız yok
+{0} takes up positions facing {1}|{0}, {1} karşısında mevzileniyor
+Tap a foreign province|Yabancı bir eyalete dokun
+{0} keeps its standing orders after this move|{0} bu hareketten sonra emirlerini uygulamayı sürdürür
+No way there. Landings need a port and control of the sea zone|Oraya yol yok. Çıkarma için liman ve deniz bölgesi kontrolü gerekir
+No route|Yol yok
+We are not at war with {0}|{0} ile savaşta değiliz
+Attack towards {0}|Taarruz yönü: {0}
+Moving to {0}|Hareket yönü: {0}
+{0} has fallen|{0} düştü
+The country surrendered on #. {0} dictates the terms|Ülke # tarihinde teslim oldu. Şartları {0} belirliyor
+Watch as {0}|{0} olarak izle
+Back to the title screen|Ana ekrana dön
+Europe, January #. Build the factories, raise the divisions, pick your allies and draw the front lines yourself|Avrupa, Ocak #. Fabrikaları kur, tümenleri topla, müttefiklerini seç ve cephe hatlarını kendin çiz
+Continue as {0}, #|Devam et: {0}, #
+Show great powers|Büyük güçleri göster
+Show all # countries|# ülkenin tümünü göster
+Rivals follow history|Rakipler tarihe uyar
+Rivals choose freely|Rakipler serbestçe seçer
+Difficulty: easy|Zorluk: kolay
+Difficulty: normal|Zorluk: normal
+Difficulty: hard|Zorluk: zor
+{0}: {1}, # million people, # divisions, led by {2}|{0}: {1}, # milyon nüfus, # tümen, lideri {2}
+Start as {0}|{0} olarak başla
+This browser cannot draw the map because WebGL # is switched off or missing. Try a current version of Chrome, Edge, Firefox or Safari|WebGL # kapalı ya da eksik olduğu için bu tarayıcı haritayı çizemiyor. Chrome, Edge, Firefox veya Safari’nin güncel bir sürümünü dene
+# control|# kontrol
+# fleet|# filo
+# fleets|# filo
+{0} was destroyed near {1}|{0}, {1} yakınlarında yok edildi
+Victory at {0}|{0:de} zafer
+Defeat at {0}|{0:de} yenilgi
+{0} taken by {1}|{1}, {0:i} aldı
+{0} ★#|{0} ★#
+National focus complete: {0}|Ulusal odak tamamlandı: {0}
+Research complete: {0}|Araştırma tamamlandı: {0}
+War goal against {0} is ready|{0:e} karşı savaş gerekçesi hazır
+{0} completed in {1}|{0} tamamlandı: {1}
+New division deployed in {0}: {1}|{0:de} yeni tümen göreve başladı: {1}
+Naval battle in the {0}: {1} losses {2}; {3} losses {4}|Deniz muharebesi, {0}. {1} kaybı: {2}; {3} kaybı: {4}
+none|yok
+{0} declares war on {1}|{0}, {1:e} savaş ilan etti
+{0} enters the war against {1}|{0}, {1:e} karşı savaşa girdi
+{0} joins {1}|{0}, {1:e} katıldı
+{0} has capitulated|{0} teslim oldu
+{0} is restored|{0} yeniden kuruldu
+French overseas territories rally to London|Fransız denizaşırı toprakları Londra’nın yanında yer aldı
+{0} annexes {1}|{0}, {1:i} ilhak etti
+{0} guarantees {1}|{0}, {1:e} garanti verdi
+{0} and {1} sign a non-aggression pact|{0} ile {1} saldırmazlık paktı imzaladı
+{0} rejects the demands of {1}|{0}, {1:in} taleplerini reddetti
+{0} cedes territory to {1}|{0}, {1:e} toprak bıraktı
+Civil war breaks out in Spain|İspanya’da iç savaş çıktı
+Call to arms|Silah başına
+{0} has gone to war with {1} and asks you to join|{0}, {1} ile savaşa girdi ve katılmanı istiyor
+Join the war|Savaşa katıl
+Stay out and leave the faction|Uzak dur ve ittifaktan ayrıl
+Peace conference: {0}|Barış konferansı: {0}
+{0} has surrendered. As the leading victor you decide its fate|{0} teslim oldu. Başlıca galip olarak kaderine sen karar veriyorsun
+Annex the territory we hold|Elimizdeki toprakları ilhak et
+Install a puppet government|Kukla hükûmet kur
+Take only what we claim|Yalnızca hak iddia ettiklerimizi al
+Restore free governments|Özgür hükûmetleri yeniden kur
+An invitation to {0}|Davet: {0}
+{0} invites us to join the alliance. Its wars would become ours|{0} bizi ittifaka davet ediyor. Onun savaşları bizim de savaşımız olur
+Accept|Kabul et
+Decline|Reddet
+The Anschluss|Anschluss
+Berlin demands that Austria joins the Reich. German divisions wait at the border|Berlin, Avusturya’nın Reich’a katılmasını istiyor. Alman tümenleri sınırda bekliyor
+We will fight|Savaşacağız
+Yield to Berlin (game over)|Berlin’e boyun eğ (oyun biter)
+{0} makes demands|{0} taleplerde bulunuyor
+{0} demands our submission. Refusal means war|{0} teslim olmamızı istiyor. Reddetmek savaş demek
+{0} demands {1} and # more. Refusal means war|{0} şu yerleri istiyor: {1} ve # yer daha. Reddetmek savaş demek
+{0} demands {1}. Refusal means war|{0} şu yerleri istiyor: {1}. Reddetmek savaş demek
+Refuse|Reddet
+Give in|Boyun eğ
+{0} refuses|{0} reddetti
+Our demands were rejected. We now hold a war goal against {0}|Taleplerimiz reddedildi. Artık {0:e} karşı savaş gerekçemiz var
+Declare war now|Hemen savaş ilan et
+Wait|Bekle
+The end of Czechoslovakia?|Çekoslovakya’nın sonu mu?
+Germany demands a protectorate over our country|Almanya ülkemiz üzerinde himaye kurmak istiyor
+Fight|Savaş
+Accept (game over)|Kabul et (oyun biter)
+`;
+const HELP_TR=touch=>`<ol style="padding-left:20px;margin:0;line-height:1.5"><li>Bir <b>ulusal odak</b> seç ve <b>araştırma</b> yuvalarını doldur.</li><li>Önce <b>sivil fabrikaları</b> sıraya koy, sonra askerî fabrikaları.</li><li>Fabrikalarına iş ver: tüfek, topçu, destek teçhizatı, ardından tank ve uçak.</li><li>Tümen eğit ve bir orduya kat. <b>Cephe hattı</b> düğmesine bas, sonra karşısında duracağı ülkeye dokun.</li><li>Savaş gerekçesi hazırla ya da odak ağacının savaşı başlatmasını bekle. Sonra <b>Taarruz</b> düğmesine bas. Ordular beklerken planlama bonusu da biriktirir.</li><li>Birkaç tümeni kendin yönetmek için ${touch?'bir birliğe, sonra gideceği yere dokun':'bir birliğe tıkla, sonra bir eyalete sağ tıkla'}. Düşmanı kuşat: ikmali kesilen tümenler erir.</li></ol><p class="dim" style="margin-top:12px">Klavye: boşluk duraklatır, 1–5 hızı ayarlar, artı ve eksi yakınlaştırır, Esc seçimi kaldırır. Shift ile sürüklemek alan seçer.</p>`;
+const MON_TR={Jan:'Oca',Feb:'Şub',Mar:'Mar',Apr:'Nis',May:'May',Jun:'Haz',Jul:'Tem',Aug:'Ağu',Sep:'Eyl',Oct:'Eki',Nov:'Kas',Dec:'Ara'};
+
+/* ---------------- how it works ---------------- */
+const TRX=new Map(),TRL=new Map(),TRP=[],TRC=new Map(),TRMISS=new Set(); // exact, lower-case, patterns, cache, not found
+const lowTR=s=>s.toLocaleLowerCase('tr');
+// numbers and dates travel as single private-use characters so that names and numbers never mix
+const NUMS=/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})|(?<![\w.,])([+\-−]*)(\d+(?:,\d{3})*(?:\.\d+)?)([Mk](?![a-z]))?(%)?/g,PU='[\\uE000-\\uF8FF]';
+function numTR(m,d,mon,y,sign,n,u,p){return mon?`${d} ${MON_TR[mon]} ${y}`:sign+(p?'%':'')+n.replace(/[.,]/g,c=>c=='.'?',':'.')+(u=='M'?' mn':u=='k'?' bin':'')}
+// Turkish case endings for a proper name
+function ek(w,k){
+  const own=/(Birliği|Cumhuriyeti|Devletleri|Körfezi|Denizi|Geçidi|Dirseği|Kıyısı|Yaklaşımları|Filosu|Ordusu|Tümeni)$/.test(w),
+    s=lowTR(w).replace(/[^\p{L}]+$/u,'').replace(/[^ıöüçşğ]/g,c=>c.normalize('NFD')[0]),v=(s.match(/[aeıioöuü]/g)||['e']).pop(),last=s.slice(-1),open=/[aeıioöuü]/.test(last),
+    A='aıou'.includes(v)?'a':'e',I={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'}[v],D='fstkçşhp'.includes(last)?'t':'d';
+  return w+'’'+(k=='e'?(own?'n':open?'y':'')+A:k=='i'?(own?'n':open?'y':'')+I:k=='in'?(open?'n':'')+I+'n':(own?'n':'')+D+A+(k=='den'?'n':''))}
+for(const l of TR_TEXT.trim().split('\n')){const i=l.indexOf('|'),en=l.slice(0,i),t=l.slice(i+1);
+  if(en.includes('{')){const keys=[],re=en.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/#|\{(\d)\}/g,(m,a)=>{keys.push(m);return m=='#'?`(${PU})`:'(.+?)'});TRP.push([RegExp('^'+re+'$'),keys,t,en.replace(/\{\d\}|#/g,'').length])}
+  else{TRX.set(en,t);const lo=en.toLowerCase();if(!TRL.has(lo))TRL.set(lo,lowTR(t))}}
+TRP.sort((a,b)=>b[3]-a[3]); // most specific first
+function fill(t,nums,names){let k=0;return t.replace(/#(\d)?|\{(\d)(?::(\w+))?\}/g,(m,i,n,e)=>n===undefined?nums[i?i-1:k++]??'':e?ek(names[n],e):names[n])}
+function look(s){ // s: one phrase with its numbers already replaced
+  const q=s.replace(RegExp(PU,'g'),'#'),nums=s.match(RegExp(PU,'g'))||[];let t=TRX.get(q);if(t===undefined)t=TRL.get(q);if(t!==undefined)return fill(t,nums,[]);
+  for(const[re,keys,v]of TRP){const m=re.exec(s);if(!m)continue;const nu=[],na=[];keys.forEach((k,i)=>k=='#'?nu.push(m[i+1]):na[k[1]]=m[i+1]);return fill(v,nu,na.map(x=>x===undefined?x:phrase(x)))}
+  return null}
+function phrase(s){
+  const m=/^([\s(]*(?:[.:;,·–] ?)?)([^]*?)([\s.:;,·]*)$/.exec(s),a=m[1],b=m[2],z=m[3];if(!/\p{L}{2}|#/u.test(b))return s;
+  if(b.includes(' · '))return a+b.split(' · ').map(phrase).join(' · ')+z;
+  let r=look(b);if(r===null&&a.endsWith('(')){r=look('('+b);if(r!==null)return a.slice(0,-1)+r+z}if(r!==null)return a+r+z;
+  const o=/^(\uE000|[\uE000-\uF8FF])(?:st|nd|rd|th) ([^]+)$/.exec(b);if(o)return a+o[1]+'. '+phrase(o[2])+z;
+  for(const x of['. ','; ',': ',', '])if(b.includes(x))return a+b.split(x).map(phrase).join(x)+z;
+  const c=/^([\uE000-\uF8FF]) ([^]+)$/.exec(b);if(c)return a+c[1]+' '+phrase(c[2])+z; // 3 rifles
+  TRMISS.add(b);return s}
+function tr(s){
+  s=String(s);if(LANG!='tr'||s.length>600||!/[A-Za-z\d]/.test(s))return s;let r=TRC.get(s);if(r!==undefined)return r;
+  const n=[];r=phrase(s.replace(/&nbsp;/g,'\u00a0').replace(/(?<![\w.,])(\d+)(?=(?:st|nd|rd|th) )/g,m=>{n.push(m);return String.fromCharCode(0xE000+n.length-1)}).replace(NUMS,(...a)=>{n.push(numTR(...a));return String.fromCharCode(0xE000+n.length-1)})).replace(RegExp(PU,'g'),c=>n[c.charCodeAt(0)-0xE000]);
+  if(TRC.size>6000)TRC.clear();TRC.set(s,r);return r}
+function trHTML(h){
+  if(LANG!='tr')return h;let raw=0;
+  return h.split(/(<[^>]*>)/).map((x,i)=>{if(i%2){if(/^<textarea/.test(x))raw=1;else if(/^<\/textarea/.test(x))raw=0;return x.replace(/ (aria-label|title)="([^"]+)"/g,(m,k,v)=>` ${k}="${tr(v)}"`)}return raw||!x?x:tr(x)}).join('')}
+const upper=s=>LANG=='tr'?s.toLocaleUpperCase('tr'):s.toUpperCase();
 </script><script>'use strict';
 /* Simulation core. No DOM in here: the UI reads G (saved state) and calls the actions at the bottom.
    One step = 4 hours; six steps = one day. Countries do their daily work on staggered steps. */
@@ -911,7 +1945,7 @@ M.buildLabels=function(){
   for(let i=0;i<NP;i++){if(seen[i])continue;const t=G.P[i].c,q=[i],m=[];seen[i]=1;let w=0;while(q.length){const a=q.pop();m.push(a);w+=SP[a].area;for(const b of SP[a].adj)if(!seen[b]&&G.P[b].c==t){seen[b]=1;q.push(b)}}(best[t]=best[t]||[]).push([w,m])}
   M.labels=[];for(const t in best){best[t].sort((a,b)=>b[0]-a[0]);best[t].slice(0,3).forEach(([w,m],k)=>{if(k&&w<60000)return;let W=0,x=0,y=0;for(const i of m){const a=SP[i].area;W+=a;x+=SP[i].x*a;y+=SP[i].y*a}x/=W;y/=W;let xx=0,yy=0,xy=0;for(const i of m){const a=SP[i].area,dx=SP[i].x-x,dy=SP[i].y-y;xx+=a*(dx*dx+a/12);yy+=a*(dy*dy+a/12);xy+=a*dx*dy}xx/=W;yy/=W;xy/=W;
     let an=.5*Math.atan2(2*xy,xx-yy);const l=Math.sqrt((xx+yy)/2+Math.sqrt(((xx-yy)/2)**2+xy*xy)),s=Math.sqrt(Math.max(1,(xx+yy)/2-Math.sqrt(((xx-yy)/2)**2+xy*xy)));if(Math.abs(an)>1.1)an=an>0?1.1:-1.1;if(l/s<1.25)an*=.35;
-    const n=C(t).name.toUpperCase();const len=Math.min(l*2.9,900),fs=Math.min(len/(n.length*.78),s*1.15,120);M.labels.push({n,x,y,an,fs,len:Math.min(len,fs*n.length*1.5)})})}};
+    const n=upper(tr(C(t).name));const len=Math.min(l*2.9,900),fs=Math.min(len/(n.length*.78),s*1.15,120);M.labels.push({n,x,y,an,fs,len:Math.min(len,fs*n.length*1.5)})})}};
 
 /* ---------------- overlay ---------------- */
 const SPR=new Map(),FONT="'Barlow Condensed','Roboto Condensed','Arial Narrow',sans-serif-condensed,sans-serif";
@@ -928,15 +1962,15 @@ M.overlay=function(t){
   const x=M.x,z=M.cam.z,d=M.dpr;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,M.w,M.h);M.hit.length=0;if(!G)return;if(M.lab)M.buildLabels();
   const sx=v=>(v-M.cam.x)*z+M.w/2,sy=v=>(v-M.cam.y)*z+M.h/2,vis=(a,b,p)=>a>-p&&b>-p&&a<M.w+p&&b<M.h+p;
   // inset frame for North America
-  {const u=MAP.us,a=sx(u[0]),b=sy(u[1]);x.strokeStyle='rgba(225,220,200,.35)';x.lineWidth=1;x.setLineDash([6,4]);x.strokeRect(a,b,u[2]*z,u[3]*z);x.setLineDash([]);if(z>.5){x.fillStyle='rgba(225,220,200,.55)';x.font=`500 ${Math.min(15,11*z+4)}px ${FONT}`;x.textAlign='left';x.fillText('Eastern United States (not to scale)',a+4,b+u[3]*z-6)}}
+  {const u=MAP.us,a=sx(u[0]),b=sy(u[1]);x.strokeStyle='rgba(225,220,200,.35)';x.lineWidth=1;x.setLineDash([6,4]);x.strokeRect(a,b,u[2]*z,u[3]*z);x.setLineDash([]);if(z>.5){x.fillStyle='rgba(225,220,200,.55)';x.font=`500 ${Math.min(15,11*z+4)}px ${FONT}`;x.textAlign='left';x.fillText(tr('Eastern United States (not to scale)'),a+4,b+u[3]*z-6)}}
   x.strokeStyle='rgba(235,230,210,.4)';x.lineWidth=1.2;x.setLineDash([3,4]);x.beginPath();for(const[a,b]of MAP.strait){const p=SP[a],q=SP[b];const mx=(p.x+q.x)/2,my=(p.y+q.y)/2,e=.28;x.moveTo(sx(mx+(p.x-mx)*e),sy(my+(p.y-my)*e));x.lineTo(sx(mx+(q.x-mx)*e),sy(my+(q.y-my)*e))}x.stroke();x.setLineDash([]);
   x.textAlign='center';x.textBaseline='middle';
-  if(M.mode=='nav'||z>1.5){x.fillStyle=`rgba(200,220,220,${M.mode=='nav'?.85:.4})`;x.font=`italic 500 ${M.mode=='nav'?14:13}px ${FONT}`;for(const s of SZ){const a=sx(s.x),b=sy(s.y);if(vis(a,b,60)){x.fillText(s.n,a,b);if(M.mode=='nav'&&G.C[G.player]){const v=zoneCtl(G.player,s.i),f=G.C[G.player].fleets.filter(f=>f.z==s.i).length;if(f||v!=.5)x.fillText((v*100|0)+'% control'+(f?' · '+f+' fleet'+(f>1?'s':''):''),a,b+15)}}}}
-  if(M.mode=='air'&&z>.45){x.font=`600 14px ${FONT}`;AZ.forEach((q,i)=>{const a=sx(q.x),b=sy(q.y);if(vis(a,b,60)){x.fillStyle='rgba(20,22,18,.7)';const n=q.n,w=x.measureText(n).width+12;x.fillRect(a-w/2,b-10,w,20);x.fillStyle='#ece6d2';x.fillText(n,a,b)}})}
+  if(M.mode=='nav'||z>1.5){x.fillStyle=`rgba(200,220,220,${M.mode=='nav'?.85:.4})`;x.font=`italic 500 ${M.mode=='nav'?14:13}px ${FONT}`;for(const s of SZ){const a=sx(s.x),b=sy(s.y);if(vis(a,b,60)){x.fillText(tr(s.n),a,b);if(M.mode=='nav'&&G.C[G.player]){const v=zoneCtl(G.player,s.i),f=G.C[G.player].fleets.filter(f=>f.z==s.i).length;if(f||v!=.5)x.fillText(tr((v*100|0)+'% control'+(f?' · '+f+' fleet'+(f>1?'s':''):'')),a,b+15)}}}}
+  if(M.mode=='air'&&z>.45){x.font=`600 14px ${FONT}`;AZ.forEach((q,i)=>{const a=sx(q.x),b=sy(q.y);if(vis(a,b,60)){x.fillStyle='rgba(20,22,18,.7)';const n=tr(q.n),w=x.measureText(n).width+12;x.fillRect(a-w/2,b-10,w,20);x.fillStyle='#ece6d2';x.fillText(n,a,b)}})}
   // country names
   const la=clamp((1.9-z)*1.6,0,1)*(M.mode=='air'?.3:1);if(la>0)for(const l of M.labels){const fs=l.fs*z;if(fs<8.5||fs>150)continue;const a=sx(l.x),b=sy(l.y);if(!vis(a,b,l.len*z))continue;x.save();x.translate(a,b);x.rotate(l.an);x.font=`600 ${fs}px ${FONT}`;const n=l.n.length,st=Math.min(l.len*z/n,fs*1.25);x.fillStyle=`rgba(24,20,14,${.62*la})`;let tw=0;const ws=[...l.n].map(c=>{const w=x.measureText(c).width+Math.max(0,(st-fs*.5)*.6);tw+=w;return w});let o=-tw/2;[...l.n].forEach((c,i)=>{x.fillText(c,o+ws[i]/2,0);o+=ws[i]});x.restore()}
   // cities
-  if(z>.75){const mn=z>3?0:z>2.1?2:z>1.4?5:z>1?10:20;x.font=`500 ${z>2?14:13}px ${FONT}`;for(const p of SP){if(p.vp<mn)continue;const a=sx(p.sx),b=sy(p.sy);if(!vis(a,b,40))continue;const r=p.vp>=20?3.6:p.vp>=10?3:2.2;x.fillStyle='#17170f';x.beginPath();x.arc(a,b,r+1.2,0,7);x.fill();x.fillStyle=p.vp>=20?'#f2dfa0':'#ddd6bf';x.beginPath();x.arc(a,b,r,0,7);x.fill();x.lineWidth=3;x.strokeStyle='rgba(236,230,208,.55)';x.strokeText(p.n,a,b+12);x.fillStyle='#17170f';x.fillText(p.n,a,b+12)}}
+  if(z>.75){const mn=z>3?0:z>2.1?2:z>1.4?5:z>1?10:20;x.font=`500 ${z>2?14:13}px ${FONT}`;for(const p of SP){if(p.vp<mn)continue;const a=sx(p.sx),b=sy(p.sy);if(!vis(a,b,40))continue;const r=p.vp>=20?3.6:p.vp>=10?3:2.2;x.fillStyle='#17170f';x.beginPath();x.arc(a,b,r+1.2,0,7);x.fill();x.fillStyle=p.vp>=20?'#f2dfa0':'#ddd6bf';x.beginPath();x.arc(a,b,r,0,7);x.fill();x.lineWidth=3;x.strokeStyle='rgba(236,230,208,.55)';const pn=tr(p.n);x.strokeText(pn,a,b+12);x.fillStyle='#17170f';x.fillText(pn,a,b+12)}}
   if(M.hideUnits)return;
   const pl=G.player,me=G.C[pl];
   // the player's front lines and objectives
@@ -994,7 +2028,7 @@ res(){const c=me(),t=S.tab.res||'inf';let h=`<div class="grid" style="grid-templ
   for(const k of L){const T=TECH[k],x=46+T[3]*W,y=ys.indexOf(T[2])*H;for(const p of T[4])if(TECH[p][1]==t){const a=46+TECH[p][3]*W+71,b=ys.indexOf(TECH[p][2])*H+66;ln+=`<path d="M${a} ${b}V${y-9}H${x+71}V${y}"/>`}const r=c.res.find(r=>r.id==k),st=c.tech[k]?'done':r?'now':canTech(c,k)?'ok':'lock',ah=Math.max(0,T[2]-now);
     nd+=`<button class="node ${st}" style="left:${x}px;top:${y}px" data-a="tech:${k}" ${st=='ok'&&c.res.length<c.slots?'':'data-off="1"'}>${T[0]}<small>${c.tech[k]?'Researched':r?'In progress':ah>.05?`${Math.round(techDays(k)/techSpeed(c,k))} days (ahead of time)`:Math.round(techDays(k)/techSpeed(c,k))+' days'}</small></button>`}
   const sel=S.tsel&&TECH[S.tsel]&&TECH[S.tsel][1]==t?S.tsel:null;h+=(sel?`<div class="note"><b style="color:var(--ink)">${TECH[sel][0]}</b>: ${fxTxt(TECH[sel][5])||'No direct effect'}</div>`:'')+`<div class="scroll" style="overflow-x:auto"><div class="tree" style="width:${46+nc*W}px;height:${ys.length*H}px"><svg class="l" width="100%" height="100%" fill="none" stroke="#6d745d" stroke-width="2">${ln}</svg>${ys.map((y,i)=>`<b class="dim" style="position:absolute;left:0;top:${i*H+22}px;font:600 16px var(--h);${y>now?'':'color:var(--khaki)'}">${y}</b>`).join('')}${nd}</div></div>`;return['Research',h,1]},
-dip(){const c=me();if(S.dip&&C(S.dip)&&S.dip!=c.tag)return dipHTML(C(S.dip));const L=alive().filter(x=>x.tag!=c.tag).sort((a,b)=>hostile(c.tag,b.tag)-hostile(c.tag,a.tag)||MAJORS.includes(b.tag)-MAJORS.includes(a.tag)||a.name.localeCompare(b.name));
+dip(){const c=me();if(S.dip&&C(S.dip)&&S.dip!=c.tag)return dipHTML(C(S.dip));const L=alive().filter(x=>x.tag!=c.tag).sort((a,b)=>hostile(c.tag,b.tag)-hostile(c.tag,a.tag)||MAJORS.includes(b.tag)-MAJORS.includes(a.tag)||tr(a.name).localeCompare(tr(b.name),LANG));
   let h=`<div class="note">World tension ${G.tension.toFixed(0)}%. ${c.just?`Justifying war on ${C(c.just.k).name}: ${c.just.t-c.just.d} days left.`:'Tap a country to deal with it.'}</div>`;for(const f in FACTIONS){const m=alive().filter(x=>x.fac==f);if(m.length)h+=`<h3>${FACTIONS[f][0]}</h3><div>${m.map(x=>btn('dip:'+x.tag,fl(x.tag),'sm',`aria-label="${x.name}"`)).join(' ')}</div>`}
   h+='<h3>All countries</h3>'+L.map(x=>`<button class="pick" style="margin-bottom:4px" data-a="dip:${x.tag}">${fl(x.tag)}&nbsp; ${x.name} <small>${hostile(c.tag,x.tag)?'<span class="bad">At war with us</span>':allied(c.tag,x.tag)?'<span class="good">Ally</span>':c.nap[x.tag]?'Non-aggression pact':c.gua.includes(x.tag)?'Guaranteed by us':'Neutral'} · ${IDEO[x.ideo][0]} · ${x.nu||0} divisions</small></button>`).join('');return['Diplomacy',h]},
 trd(){const c=me(),n=RESN(c);let h=`<div class="note">One civilian factory buys 8 units a day. ${c.paid||0} in use for imports, ${c.exGain||0} gained from exports. Convoy safety ${pc(c.convEff===undefined?1:c.convEff)}.</div>`;for(const r in RES){const own=c.prod[r]*(1-c.m.exp),have=(c.have||{})[r]||own,bal=have-n[r];h+=`<div class="row"><div class="g"><b>${RES[r]}</b><div class="dim">${Math.round(own)} kept of ${Math.round(c.prod[r])} produced · ${n[r]} needed</div></div><b class="r ${bal<0?'bad':'good'}" style="width:52px">${sg(Math.round(bal))}</b>${step$('imp:'+r+':-1','imp:'+r+':1',c.imp[r]||0)}</div>`}
@@ -1017,7 +2051,7 @@ air(){const c=me();let h=`<div class="row"><span class="g">Let staff manage the 
 nav(){const c=me();let h=`<div class="row"><span class="g">Let staff manage the navy</span>${btn('auto:nav',S.auto.nav?'On':'Off','sm '+(S.auto.nav?'on':''))}</div><div class="note" style="margin-top:10px">You need at least half the control of a sea zone to land troops there. Raiders sink convoys and choke enemy imports. ${btn('mode:nav',M.mode=='nav'?'Hide sea zones':'Show sea zones','sm')}</div><div class="kv"><div>${fmt(c.stock.con||0)}<small>Convoys</small></div><div>${pc(c.convEff===undefined?1:c.convEff)}<small>Convoy safety</small></div><div>${c.dockF}<small>Dockyards</small></div></div>`;
   h+=c.fleets.map((f,i)=>`<h3>${esc(f.n)}</h3><div class="dim">${SHIPS.filter(k=>f.s[k]).map(k=>f.s[k]+' '+EQ[k][4].toLowerCase()).join(', ')||'No ships'}</div><div class="acts"><select data-c="fz:${i}" id="fz${i}"><option value="-1">In port</option>${SZ.map(z=>`<option value="${z.i}" ${f.z==z.i?'selected':''}>${z.n}</option>`).join('')}</select>${[['patrol','Patrol'],['escort','Escort'],['raid','Raid']].map(([k,l])=>btn(`fm:${i}:${k}`,l,'sm '+(f.m==k?'on':''))).join('')}</div>`).join('')||'<p class="dim">We have no fleet. Dockyards can build one.</p>';return['Navy',h]},
 mnu(){let sv='';for(const k of['1','2','3']){const m=meta$('tos_save'+k);sv+=`<div class="row"><div class="g"><b>Slot ${k}</b><div class="dim">${m?esc(m):'Empty'}</div></div>${btn('save:'+k,'Save','sm')}${btn('load:'+k,'Load','sm',m?'':'disabled')}</div>`}
-  return['Menu',`<h3>Save games</h3>${sv}<div class="acts">${btn('export','Copy save as text')}${btn('import','Load from text')}</div><h3>Help</h3><div class="acts">${btn('help','How to play')}</div><h3>Display</h3><div class="row"><span class="g">Battery saver (lower resolution)</span>${btn('eco',S.eco?'On':'Off','sm '+(S.eco?'on':''))}</div><div class="row"><span class="g">Pause when something important happens</span>${btn('apause',S.apause?'On':'Off','sm '+(S.apause?'on':''))}</div><h3>Game</h3><p class="dim">The game saves itself every few seconds while you play.</p><div class="acts">${btn('reset','Start over from 1936')}${btn('quit','Leave to the title screen')}</div>`]},
+  return['Menu',`<h3>Save games</h3>${sv}<div class="acts">${btn('export','Copy save as text')}${btn('import','Load from text')}</div><h3>Help</h3><div class="acts">${btn('help','How to play')}</div><h3>Language</h3><div class="acts">${Object.keys(LANGS).map(k=>btn('lang:'+k,LANGS[k],LANG==k?'on':'','lang='+k)).join('')}</div><h3>Display</h3><div class="row"><span class="g">Battery saver (lower resolution)</span>${btn('eco',S.eco?'On':'Off','sm '+(S.eco?'on':''))}</div><div class="row"><span class="g">Pause when something important happens</span>${btn('apause',S.apause?'On':'Off','sm '+(S.apause?'on':''))}</div><h3>Game</h3><p class="dim">The game saves itself every few seconds while you play.</p><div class="acts">${btn('reset','Start over from 1936')}${btn('quit','Leave to the title screen')}</div>`]},
 };
 const eqOK=(c,e)=>e=='mtk'||e=='htk'?c.un[e]:e=='at'?c.un.atk||c.un.sat:e=='aa'?c.un.aab:e=='sup'?c.un.eng:true;
 function focusHTML(){const c=me(),T=focusTree(c),W=158,H=94,X=[...new Set(Object.values(T).map(f=>f[1]))].sort((a,b)=>a-b),cx=x=>X.indexOf(x)*W;let ln='',nd='',my=0;
@@ -1029,11 +2063,11 @@ function dipHTML(x){const c=me(),t=x.tag,w=hostile(c.tag,t),al=allied(c.tag,t);l
     const lim=c.ideo=='dem'&&G.tension<30;a.push(c.cb[t]?btn('decl:'+t,'Declare war','pri',c.nap[t]>G.day?'disabled':''):btn('do:justify:'+t,c.just&&c.just.k==t?`Justifying war, ${c.just.t-c.just.d} days left`:lim?'Justify war (democracies need 30% tension)':'Justify a war goal · 50','',c.just||lim?'disabled':''))}
   if(al&&x.fac&&!c.over)a.push(btn('leavef','Leave the faction'));if(!w)a.push(btn('do:lend:'+t,'Send 15% of our stockpile'));a.push(btn('goto:'+x.cap,'Show on map'));return[x.name,`${btn('dip:','All countries','sm')}<div style="height:8px"></div>${h}<div class="acts">${a.join('')}</div>`]}
 function edHTML(){const c=me(),t=c.tpls.find(t=>t.id==S.ed);if(!t){S.ed=null;return PAN.arm()}const s=tst(c,t),n=Object.values(t.l).reduce((a,b)=>a+b,0);const B=(v,m,l)=>`<div class="row"><span class="g">${l}</span><div style="width:44%">${bar(v/m)}</div><b class="r" style="width:58px">${Math.round(v)}</b></div>`;
-  return['Division designer',`${btn('ed:0','Back to army','sm')}<div style="height:10px"></div><input type="text" id="tname" maxlength="32" value="${esc(t.n)}" data-c="tn" aria-label="Template name"><div class="note" style="margin-top:10px">Every change costs 5 army experience (you have ${Math.floor(c.xp)}). Up to 25 battalions and 5 support companies. A width of 18 to 24 fits most battles.</div><h3>Battalions (${n})</h3>${Object.keys(BN).filter(k=>c.un[k]||t.l[k]).map(k=>`<div class="row"><div class="g"><b>${BN[k][0]}</b><div class="dim">${Object.entries(BN[k][10]).map(([e,q])=>q+' '+EQ[e][4].toLowerCase()).join(', ')}</div></div>${step$(`bn:${k}:-1`,`bn:${k}:1`,t.l[k]||0)}</div>`).join('')}<h3>Support companies (${t.s.length} of 5)</h3><div class="grid">${Object.keys(SUP).filter(k=>c.un[k]).map(k=>btn('sp:'+k,`${SUP[k][0]}<small>${Object.entries(SUP[k][2]).map(([e,q])=>q+' '+EQ[e][4].toLowerCase()).join(', ')}</small>`,'pick '+(t.s.includes(k)?'on':''))).join('')||'<span class="dim">Research support companies first.</span>'}</div><h3>Combat values</h3>${B(s.sa,350,'Soft attack')}${B(s.ha,150,'Hard attack')}${B(s.def,450,'Defence')}${B(s.brk,350,'Breakthrough')}${B(s.org,75,'Organisation')}${B(s.arm,80,'Armour')}${B(s.prc,100,'Piercing')}${B(s.w,50,'Combat width')}<div class="row"><span class="g">Speed</span><b>${s.spd.toFixed(1)} km/h</b></div><div class="row"><span class="g">Cost</span><b>${Math.round(s.cost)} production, ${fmt(s.mp)} men</b></div>`]}
+  return['Division designer',`${btn('ed:0','Back to army','sm')}<div style="height:10px"></div><input type="text" id="tname" maxlength="32" value="${esc(tr(t.n))}" data-c="tn" aria-label="Template name"><div class="note" style="margin-top:10px">Every change costs 5 army experience (you have ${Math.floor(c.xp)}). Up to 25 battalions and 5 support companies. A width of 18 to 24 fits most battles.</div><h3>Battalions (${n})</h3>${Object.keys(BN).filter(k=>c.un[k]||t.l[k]).map(k=>`<div class="row"><div class="g"><b>${BN[k][0]}</b><div class="dim">${Object.entries(BN[k][10]).map(([e,q])=>q+' '+EQ[e][4].toLowerCase()).join(', ')}</div></div>${step$(`bn:${k}:-1`,`bn:${k}:1`,t.l[k]||0)}</div>`).join('')}<h3>Support companies (${t.s.length} of 5)</h3><div class="grid">${Object.keys(SUP).filter(k=>c.un[k]).map(k=>btn('sp:'+k,`${SUP[k][0]}<small>${Object.entries(SUP[k][2]).map(([e,q])=>q+' '+EQ[e][4].toLowerCase()).join(', ')}</small>`,'pick '+(t.s.includes(k)?'on':''))).join('')||'<span class="dim">Research support companies first.</span>'}</div><h3>Combat values</h3>${B(s.sa,350,'Soft attack')}${B(s.ha,150,'Hard attack')}${B(s.def,450,'Defence')}${B(s.brk,350,'Breakthrough')}${B(s.org,75,'Organisation')}${B(s.arm,80,'Armour')}${B(s.prc,100,'Piercing')}${B(s.w,50,'Combat width')}<div class="row"><span class="g">Speed</span><b>${s.spd.toFixed(1)} km/h</b></div><div class="row"><span class="g">Cost</span><b>${Math.round(s.cost)} production, ${fmt(s.mp)} men</b></div>`]}
 const meta$=k=>{try{return localStorage.getItem(k+'_m')}catch(e){return null}};
 
 /* ---------------- drawing the chrome ---------------- */
-const last={};function put(id,h){if(last[id]===h)return;last[id]=h;$(id).innerHTML=h}
+const last={};function put(id,h){if(last[id]===h)return;last[id]=h;$(id).innerHTML=trHTML(h)}
 let held=false;
 function hud(force){if(!S.started||!G)return;const c=me();
   put('top',`<button id="flag" data-a="pan:pol" aria-label="${c.name}">${flag(c.tag)}</button><div id="chips">${[['pp','pp',Math.floor(c.pp),'pol','Political power'],['stb','stab',pc(c.S),'pol','Stability'],['war','ws',pc(c.W),'pol','War support'],['man','mp',fmt(mpPool(c)*1000),'arm','Manpower'],['fac','f',`${c.civF} · ${c.milF} · ${c.dockF}`,'bld','Civilian, military factories and dockyards'],['ful','fu',fmt(c.fuel),'trd','Fuel'],['ten','t',G.tension.toFixed(0)+'%','dip','World tension']].map(([i,k,v,p,l])=>`<button class="chip ${k=='mp'&&mpPool(c)<20||k=='fu'&&c.fuel<=0||k=='stab'&&c.S<.35?'bad':''}" data-a="pan:${p}" title="${l}" aria-label="${l} ${v}">${ic(i)}${v}</button>`).join('')}</div><div id="clock"><div id="date">${dateStr(G.day)}</div><button class="sq ${S.paused?'pri':''}" data-a="pause" aria-label="${S.paused?'Play':'Pause'}">${ic(S.paused?'ply':'pau')}</button><button id="spd" data-a="speed" aria-label="Speed ${S.speed}">${[1,2,3,4,5].map(i=>`<i class="${i<=S.speed?'f':''}"></i>`).join('')}</button></div>`);
@@ -1083,7 +2117,7 @@ mode(k){S.modes=0;if(k.startsWith('res')){M.res=k[3];k='res'}setMode(M.mode==k&&
 pause(){S.paused=!S.paused},speed(){S.speed=S.speed%5+1},
 save(k){try{localStorage.setItem('tos_save'+k,saveStr());localStorage.setItem('tos_save'+k+'_m',me().name+', '+dateStr(G.day));toast('Game saved')}catch(e){toast('This browser has no room for the save')}},load(k){try{start(localStorage.getItem('tos_save'+k))}catch(e){toast('That save could not be loaded')}},
 export(){const s=saveStr();const f=()=>dialog('Copy your save','Select all of this text and keep it somewhere safe.',[['Close']],`<textarea rows="6" readonly>${esc(s)}</textarea>`);navigator.clipboard?navigator.clipboard.writeText(s).then(()=>toast('Save copied to the clipboard'),f):f()},import(){dialog('Load from text','Paste a copied save below.',[['Load',()=>{const v=$('imp').value.trim();try{start(v)}catch(e){toast('That text is not a valid save')}}],['Cancel']],'<textarea id="imp" rows="6"></textarea>')},
-help(){help()},eco(){S.eco=S.eco?0:1;M.maxDpr=S.eco?1:2;pref();SPR.clear();M.resize()},apause(){S.apause=S.apause?0:1;pref()},quit(){autosave();notLive();S.started=false;S.paused=true;$('game').hidden=true;title()},
+help(){help()},lang(k){setLang(k);pref();if(!S.started)title()},eco(){S.eco=S.eco?0:1;M.maxDpr=S.eco?1:2;pref();SPR.clear();M.resize()},apause(){S.apause=S.apause?0:1;pref()},quit(){autosave();notLive();S.started=false;S.paused=true;$('game').hidden=true;title()},
 /* title */
 nat(t){T.nat=t;title();go(MAP.caps[t],innerWidth>700?.95:.7);if(innerWidth>700)M.cam.x-=M.w*.18/M.cam.z;M.clamp()},hist(){T.hist=!T.hist;title()},diff(){T.diff=(T.diff+1)%3;title()},all(){T.all=!T.all;title()},go(){newGame(T.nat,{hist:T.hist,diff:[.8,1,1.25][T.diff]});begin();if(!meta$('tos_seen')){help();try{localStorage.setItem('tos_seen_m','1')}catch(e){}}},cont(){try{start(localStorage.getItem('tos_auto'))}catch(e){notLive();dialog('That game could not be opened','The automatic save is damaged or missing. Games you saved yourself are not affected.',[['Close']])}},
 reset(){const n=S.started?me().name:'';dialog('Start over from January 1936?',(n?'You keep playing '+n+'. ':'You keep the same country. ')+'The automatic save of the current game is replaced. Games in the three save slots are kept.',[['Start over',()=>{try{if(!S.started)loadStr(localStorage.getItem('tos_auto'));newGame(G.player,{hist:G.hist,diff:G.diff});begin()}catch(e){ACT.cont()}}],['Go back',()=>{if(!S.started)resume()}]])},
@@ -1097,9 +2131,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('change',e=>{const b=e.target.closest('[data-c]');if(!b)return;const[f,...a]=b.dataset.c.split(':');CH[f](b.value,...a);b.blur();hud(true)});
 for(const[k,v]of[['pointerdown',true],['pointerup',false],['pointercancel',false]])document.addEventListener(k,e=>{if(v)held=!!e.target.closest('#panel');else setTimeout(()=>held=false,60)},true);
 function toast(t,k='',p){S.log.unshift({t,k,p,at:performance.now()});S.log.length=Math.min(S.log.length,12)}
-let dq=null;function dialog(t,x,o,extra=''){dq=o;$('modal').hidden=false;$('modal').innerHTML=`<div role="dialog" aria-modal="true"><h2>${esc(t)}</h2><p>${esc(x)}</p>${extra}<div class="acts">${o.map((q,i)=>`<button data-o="${i}" class="${i?'':'pri'}">${esc(q[0])}</button>`).join('')}</div></div>`}
+let dq=null;function dialog(t,x,o,extra=''){dq=o;$('modal').hidden=false;$('modal').innerHTML=trHTML(`<div role="dialog" aria-modal="true"><h2>${esc(t)}</h2><p>${esc(x)}</p>`)+extra+trHTML(`<div class="acts">${o.map((q,i)=>`<button data-o="${i}" class="${i?'':'pri'}">${esc(q[0])}</button>`).join('')}</div></div>`)}
 $('modal').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const q=dq,f=q[+b.dataset.o][1];if(f)f();if(dq===q){$('modal').hidden=true;$('modal').innerHTML=''}if(S.started)hud(true)});
-function help(){dialog('How to play','You lead one country from January 1936. Time runs until you pause it.',[['Got it']],`<ol style="padding-left:20px;margin:0;line-height:1.5"><li>Pick a <b>national focus</b> and fill your <b>research</b> slots.</li><li>Queue <b>civilian factories</b> first, then military ones.</li><li>Give your factories work: rifles, artillery, support equipment, then tanks and aircraft.</li><li>Train divisions and put them in an army. Choose <b>Front line</b>, then tap the country it should face.</li><li>Justify a war goal, or wait for your focus tree to start the war. Then press <b>Attack</b>. Armies also build a planning bonus while they wait.</li><li>To steer a few divisions yourself, ${S.touch?'tap a counter, then tap where it should go':'click a counter, then right-click a province'}. Surround enemies: cut-off divisions wither.</li></ol><p class="dim" style="margin-top:12px">Keyboard: space pauses, 1 to 5 set the speed, plus and minus zoom, Esc deselects. Shift-drag selects an area.</p>`)}
+function help(){dialog('How to play','You lead one country from January 1936. Time runs until you pause it.',[['Got it']],LANG=='tr'?HELP_TR(S.touch):`<ol style="padding-left:20px;margin:0;line-height:1.5"><li>Pick a <b>national focus</b> and fill your <b>research</b> slots.</li><li>Queue <b>civilian factories</b> first, then military ones.</li><li>Give your factories work: rifles, artillery, support equipment, then tanks and aircraft.</li><li>Train divisions and put them in an army. Choose <b>Front line</b>, then tap the country it should face.</li><li>Justify a war goal, or wait for your focus tree to start the war. Then press <b>Attack</b>. Armies also build a planning bonus while they wait.</li><li>To steer a few divisions yourself, ${S.touch?'tap a counter, then tap where it should go':'click a counter, then right-click a province'}. Surround enemies: cut-off divisions wither.</li></ol><p class="dim" style="margin-top:12px">Keyboard: space pauses, 1 to 5 set the speed, plus and minus zoom, Esc deselects. Shift-drag selects an area.</p>`)}
 
 /* ---------------- map input ---------------- */
 const zoomAt=(x,y,f)=>{const a=M.toMap(x,y);M.cam.z*=f;M.clamp();const b=M.toMap(x,y);M.cam.x+=a[0]-b[0];M.cam.y+=a[1]-b[1];M.clamp();M.dirty=true};
@@ -1143,17 +2177,19 @@ UI.note=(k,t,p,tag)=>{if(!S.started)return;const c=me();const rel=k!='war'&&k!='
 UI.owner=()=>{M.lut=true;M.lab=true};
 UI.over=(c,by)=>{const d=G.day;setTimeout(()=>{S.paused=true;const w=C(by);dialog(c.name+' has fallen','The country surrendered on '+dateStr(d)+'. '+w.name+' dictates the terms.',[['Watch as '+w.name,()=>{const o=w;G.player=o.tag;o.ai=false;S.units.clear();S.army=0;M.lab=M.lut=true}],['Back to the title screen',()=>ACT.quit()]])},0)};
 function autosave(){S.unsaved=0;if(!G||!me()||!me().alive)return;try{localStorage.setItem('tos_live','1');localStorage.setItem('tos_auto',saveStr());localStorage.setItem('tos_auto_m',me().name+', '+dateStr(G.day))}catch(e){}}
-const pref=()=>{try{localStorage.setItem('tos_pref',JSON.stringify({eco:S.eco,apause:S.apause}))}catch(e){}};
+// every piece of text on screen is redrawn in the new language
+function setLang(k){LANG=k;document.documentElement.lang=k;for(const i in last)delete last[i];M.lab=M.lut=M.dirty=true}
+const pref=()=>{try{localStorage.setItem('tos_pref',JSON.stringify({eco:S.eco,apause:S.apause,lang:LANG}))}catch(e){}};
 const notLive=()=>{try{localStorage.removeItem('tos_live')}catch(e){}};
 // the game was closed while someone was playing: offer to pick it up again
 function resume(){let l;try{l=localStorage.getItem('tos_live')&&localStorage.getItem('tos_auto')}catch(e){}if(l)dialog('Welcome back','The game closed while you were playing '+meta$('tos_auto')+'. It was saved automatically.',[['Continue where I left off',()=>ACT.cont()],['Start over with the same country',()=>ACT.reset()],['Go to the title screen',notLive]])}
 function begin(){S.started=true;S.paused=true;S.units.clear();S.army=0;S.panel=null;S.mode=null;S.log=[];S.auto={...(me().auto||{})};M.sel=-1;M.hi.clear();M.mode='pol';M.lut=M.lab=M.dirty=true;$('title').hidden=true;$('game').hidden=false;go(me().cap,innerWidth>700?1.05:.85);M.cam.z=innerWidth>700?1.05:.85;M.clamp();for(const k in last)delete last[k];hud(true);autosave()}
 function start(s){if(!s)throw 0;loadStr(s);if(!me()||me().ai&&!me().alive)throw 0;begin()}
 const T={nat:'ENG',hist:true,diff:1,all:false};
-function title(){$('title').hidden=false;const m=meta$('tos_auto'),L=T.all?TAGS.filter(t=>t!='SPN'):MAJORS,N=NATION[T.nat];$('title').innerHTML=`<div><h1>Theatre of Steel</h1><p>Europe, January 1936. Build the factories, raise the divisions, pick your allies and draw the front lines yourself.</p>${m?`<div class="go" style="margin:14px 0 4px">${btn('cont','Continue as '+esc(m),'pri')}</div>`:''}<div class="nat">${L.map(t=>`<button data-a="nat:${t}" class="${T.nat==t?'on':''}">${flag(t)}<span>${NATION[t][0]}</span></button>`).join('')}</div><div class="opt">${btn('all',T.all?'Show great powers':'Show all '+(TAGS.length-1)+' countries')}${btn('hist',T.hist?'Rivals follow history':'Rivals choose freely')}${btn('diff','Difficulty: '+['easy','normal','hard'][T.diff])}</div><p class="dim">${N[0]}: ${IDEO[N[3]][0].toLowerCase()}, ${(N[4]/1000).toFixed(N[4]<5000?1:0)} million people, ${N[7].reduce((a,b)=>a+b,0)} divisions, led by ${esc(N[8])}.</p><div class="go">${btn('go','Start as '+N[0],m?'':'pri')}</div></div>`}
-function boot(d){try{const p=JSON.parse(localStorage.getItem('tos_pref')||'{}');S.eco=p.eco;S.apause=p.apause;if(S.eco)M.maxDpr=1}catch(e){}
-  S.touch=matchMedia('(pointer:coarse)').matches;
-  let ok=false;try{ok=M.init($('gl'),$('ov'))}catch(e){console.error(e)}if(!ok){$('title').innerHTML='<div><h1>Theatre of Steel</h1><p>This browser cannot draw the map because WebGL 2 is switched off or missing. Try a current version of Chrome, Edge, Firefox or Safari.</p></div>';return}
+function title(){$('title').hidden=false;const m=meta$('tos_auto'),L=T.all?TAGS.filter(t=>t!='SPN'):MAJORS,N=NATION[T.nat];$('title').innerHTML=trHTML(`<div><h1>Theatre of Steel</h1><p>Europe, January 1936. Build the factories, raise the divisions, pick your allies and draw the front lines yourself.</p>${m?`<div class="go" style="margin:14px 0 4px">${btn('cont','Continue as '+esc(m),'pri')}</div>`:''}<div class="nat">${L.map(t=>`<button data-a="nat:${t}" class="${T.nat==t?'on':''}">${flag(t)}<span>${NATION[t][0]}</span></button>`).join('')}</div><div class="opt">${btn('all',T.all?'Show great powers':'Show all '+(TAGS.length-1)+' countries')}${btn('hist',T.hist?'Rivals follow history':'Rivals choose freely')}${btn('diff','Difficulty: '+['easy','normal','hard'][T.diff])}${btn('lang:'+(LANG=='tr'?'en':'tr'),LANG=='tr'?'English':'Türkçe','','lang='+(LANG=='tr'?'en':'tr'))}</div><p class="dim">${N[0]}: ${IDEO[N[3]][0].toLowerCase()}, ${(N[4]/1000).toFixed(N[4]<5000?1:0)} million people, ${N[7].reduce((a,b)=>a+b,0)} divisions, led by ${esc(N[8])}.</p><div class="go">${btn('go','Start as '+N[0],m?'':'pri')}</div></div>`)}
+function boot(d){try{const p=JSON.parse(localStorage.getItem('tos_pref')||'{}');S.eco=p.eco;S.apause=p.apause;if(LANGS[p.lang])LANG=p.lang;if(S.eco)M.maxDpr=1}catch(e){}
+  setLang(LANG);S.touch=matchMedia('(pointer:coarse)').matches;
+  let ok=false;try{ok=M.init($('gl'),$('ov'))}catch(e){console.error(e)}if(!ok){$('title').innerHTML=trHTML('<div><h1>Theatre of Steel</h1><p>This browser cannot draw the map because WebGL 2 is switched off or missing. Try a current version of Chrome, Edge, Firefox or Safari.</p></div>');return}
   M.resize();addEventListener('resize',()=>{SPR.clear();M.resize();if(S.started)hud(true)});mapInput($('gl'));M.cam.z=innerWidth>700?.95:.6;title();if(document.fonts)Promise.all(['500 14px','600 14px','italic 500 14px'].map(f=>document.fonts.load(f+' "Barlow Condensed"','AŁŞé'))).then(()=>{SPR.clear();M.dirty=true},()=>{});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.started){S.paused=true;autosave()}else M.dirty=true});addEventListener('pagehide',()=>S.started&&autosave());
   if(d&&d.save){try{start(d.save)}catch(e){}}if(!S.started)resume();requestAnimationFrame(frame)}
