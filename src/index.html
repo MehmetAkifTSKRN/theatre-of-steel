@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Theatre of Steel</title>
+<meta name="claude:search" content="Theatre of Steel is a playable grand strategy war game set in Europe from 1936, in the spirit of Hearts of Iron. Pick a nation, run national focuses, research, factories, trade and diplomacy, design divisions, draw front lines and fight on a painted province map in real time with pause. Works by touch on phones and by mouse on a computer; progress saves in the browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1e18">
+<!--FONTS--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap"><!--/FONTS-->
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="gl"></canvas><canvas id="ov"></canvas>
+<div id="game" hidden>
+  <header id="top"></header>
+  <nav id="rail" aria-label="Government"></nav>
+  <section id="panel" hidden aria-live="off"><div id="ph"></div><div id="pb"></div></section>
+  <div id="alerts"></div><div id="log"></div>
+  <div id="tools"></div>
+  <div id="dock"><div id="info"></div><div id="cards"></div></div>
+</div>
+<div id="title"></div>
+<div id="modal" hidden></div>
+<script src="mapdata.js"></script><script src="data.js"></script><script src="sim.js"></script><script src="ai.js"></script><script src="map.js"></script><script src="ui.js"></script>
+</body></html>

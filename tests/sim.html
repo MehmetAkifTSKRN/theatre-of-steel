@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>sim test</title><script>
+// runs several seeds at once, each in its own worker
+const sims=(L)=>Promise.all(L.map(o=>new Promise(r=>{const w=new Worker('worker.js?'+Date.now());w.onmessage=e=>{r(e.data);w.terminate()};w.onerror=e=>r('LOAD ERROR '+e.message+' '+e.filename+':'+e.lineno);w.postMessage(o)})));
+</script>
+<script src="../src/mapdata.js"></script><script src="../src/data.js"></script><script src="../src/sim.js"></script><script src="../src/ai.js"></script>
+<script>
+const runTo=(d,seed=1)=>{newGame('',{seed});const e=dayOf(d);while(G.day<e)step()};
+const prod=t=>{const c=C(t);return dateStr(G.day)+' '+t+' mil'+c.milF+' out'+c.out.toFixed(2)+' cap'+c.m.effCap.toFixed(2)+' '+c.lines.map(l=>`${l.e}:${l.a}f eff${l.eff.toFixed(2)} sh${(l.sh||0).toFixed(2)} ${(l.o||0).toFixed(1)}/d stock${Math.round(c.stock[l.e]||0)}`).join(', ')+' | train '+c.train.map(t=>t.d+'d'+t.eq.toFixed(2)+'/'+t.mp.toFixed(2)).join(' ')+' | need '+JSON.stringify(Object.fromEntries(Object.entries(c.need||{}).map(([k,v])=>[k,Math.round(v)])))+' prod '+JSON.stringify(c.prod)+' imp'+JSON.stringify(c.imp)+' avgeq '+(units(t).reduce((a,u)=>a+u.eq,0)/c.nu).toFixed(2)};
+</script>
+<script>
+const profile=(d0,days)=>{runTo(d0);const T={};const names=['aiArmies','runArmy','supplyMap','refresh','spread','search','aiInvade','world','battle','aiBuild','aiProd','aiAir','capitulate','units','daily','trade','training'];
+ for(const n of names){const f=eval(n);T[n]=[0,0,0];const w=(...a)=>{const t=performance.now(),r=f(...a),e=performance.now()-t;T[n][0]+=e;T[n][1]++;if(e>T[n][2])T[n][2]=e;return r};eval(n+'=w')}
+ const t=performance.now();let hist=[];for(let i=0;i<days*6;i++){const a=performance.now();step();hist.push(performance.now()-a)}const tot=performance.now()-t;hist.sort((a,b)=>b-a);return 'total '+tot.toFixed(0)+'ms / '+days*6+' steps, avg '+(tot/days/6).toFixed(2)+' p99 '+hist[Math.floor(hist.length*.01)].toFixed(1)+' max '+hist[0].toFixed(1)+' units '+Object.keys(G.U).length+'\n'+Object.entries(T).sort((a,b)=>b[1][0]-a[1][0]).map(([k,v])=>k+': '+v[0].toFixed(0)+'ms x'+v[1]+' max '+v[2].toFixed(1)).join('\n')};
+</script>
