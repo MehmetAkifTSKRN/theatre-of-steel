@@ -14,8 +14,10 @@ import java.util.Collections;
 
 /** Shows the bundled game page full screen. The app asks for no permissions and never goes online. */
 public class MainActivity extends Activity {
-  private static final String HOST = "theatre-of-steel.invalid", HOME = "https://" + HOST + "/index.html";
+  // Google reserves this address for pages bundled in apps. Saved games belong to it, so never change it.
+  private static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/index.html";
   private WebView web;
+  private boolean away;
 
   @Override protected void onCreate(Bundle state) {
     super.onCreate(state);
@@ -66,9 +68,10 @@ public class MainActivity extends Activity {
     web.evaluateJavascript("window.tosBack?tosBack():false", r -> { if (!"true".equals(r)) moveTaskToBack(true); });
   }
   @Override protected void onPause() {
-    web.evaluateJavascript("window.tosSleep&&tosSleep()", r -> web.onPause());
+    away = true;
+    web.evaluateJavascript("window.tosSleep&&tosSleep()", r -> { if (away) web.onPause(); }); // save first, then stop
     super.onPause();
   }
-  @Override protected void onResume() { super.onResume(); web.onResume(); }
+  @Override protected void onResume() { super.onResume(); away = false; web.onResume(); }
   @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 }

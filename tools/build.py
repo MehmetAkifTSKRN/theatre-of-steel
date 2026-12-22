@@ -63,7 +63,7 @@ def apk(sdk, page):
     if not ks.exists():
         run(jdk / 'bin' / ('keytool' + x), '-genkeypair', '-keystore', ks, '-storepass', 'android', '-keypass', 'android', '-alias', 'test', '-keyalg', 'RSA', '-keysize', '2048', '-validity', '10000', '-dname', 'CN=Theatre of Steel test build')
     out = DIST / 'theatre-of-steel.apk'
-    run(java, '-jar', bt / 'lib' / 'apksigner.jar', 'sign', '--ks', ks, '--ks-pass', 'pass:android', '--out', out, B / 'aligned.apk')
+    run(java, '-jar', bt / 'lib' / 'apksigner.jar', 'sign', '--ks', ks, '--ks-pass', 'pass:android', '--v4-signing-enabled', 'false', '--out', out, B / 'aligned.apk')
     run(java, '-jar', bt / 'lib' / 'apksigner.jar', 'verify', '--verbose', out)
     print(out.relative_to(ROOT), out.stat().st_size // 1024, 'KB')
 
