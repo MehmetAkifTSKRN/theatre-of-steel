@@ -12,16 +12,22 @@ permissions:
 concurrency:
   group: pages
 jobs:
-  publish:
+  # Two jobs on purpose: deploying in the same job can start before GitHub lists the upload.
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: src
+  deploy:
+    needs: upload
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: src
       - id: deploy
         uses: actions/deploy-pages@v5
